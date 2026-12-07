@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>CV Maker V7.1 - Clean Professional</title>
+<title>CV Maker V7.2 - Clean Professional</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   body{font-family:'Segoe UI',Arial;background:#eee;margin:0}
@@ -29,7 +29,7 @@
 </style>
 </head>
 <body>
-<div class="top">💼 CV MAKER V7.1 | Professional | No DOB • No Marital • No ID • TSC Only</div>
+<div class="top">💼 CV MAKER V7.2 | Professional | No DOB • No Marital • No ID • No Gender</div>
 <div class="wrap">
 <div class="form">
   <h3>🎨 COLOUR</h3>
@@ -51,7 +51,6 @@
   <input id="fEmail" value="josphatmiranga@gmail.com" oninput="update()" placeholder="Email">
   <input id="fLocation" value="Machakos, Kenya" oninput="update()" placeholder="Location">
   <input id="fTsc" value="TSC/1001" oninput="update()" placeholder="TSC No - Leave empty if NOT a teacher">
-  <select id="fGender" onchange="update()"><option>Male</option><option>Female</option></select>
 
   <h3>📝 PROFILE</h3>
   <textarea id="fProfile" oninput="update()" style="min-height:110px">Dedicated and results-driven Senior School Teacher specializing in Mathematics and Computer Studies, with over 3 years of teaching experience. Holds a Bachelor of Science in Mathematics and Computer Science and a Postgraduate Diploma in Education (PGDE) from Machakos University.
@@ -172,8 +171,7 @@ function update(){
   document.getElementById('cvName').innerText=val('fName');
   document.getElementById('cvTitle').innerText=val('fTitle');
   let contact=`📞 ${val('fPhone')} | ✉️ ${val('fEmail')} | 📍 ${val('fLocation')}<br>`;
-  if(val('fTsc')) contact+=`TSC No: ${val('fTsc')}<br>`;
-  contact+=`Gender: ${val('fGender')}`;
+  if(val('fTsc')) contact+=`TSC No: ${val('fTsc')}`;
   document.getElementById('cvContact').innerHTML=contact;
   document.getElementById('cvProfile').innerText=val('fProfile');
   document.getElementById('cvAch').innerHTML=listHTML(val('fAch'));
