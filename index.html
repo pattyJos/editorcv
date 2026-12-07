@@ -1,33 +1,38 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>CV Maker V6 - Clean & Official</title>
+<title>CV Maker V7.1 - Clean Professional</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   body{font-family:'Segoe UI',Arial;background:#eee;margin:0}
-  .top{background:#f5b301;padding:12px;text-align:center;font-weight:bold}
-  .wrap{display:flex;flex-wrap:wrap;gap:15px;max-width:1200px;margin:15px auto;padding:10px}
-  .form{flex:1;min-width:320px;background:white;padding:20px;border-radius:14px;max-height:92vh;overflow-y:auto}
-  .preview{flex:1.25;min-width:360px;background:white;padding:0;border-radius:14px;overflow:hidden;border:4px solid #0a2a5e}
-  .inner{padding:28px}
+  .top{background:#0a2a5e;color:white;padding:13px;text-align:center;font-weight:bold}
+  .wrap{display:flex;flex-wrap:wrap;gap:15px;max-width:1250px;margin:15px auto;padding:10px}
+  .form{flex:1;min-width:340px;background:white;padding:20px;border-radius:14px;max-height:92vh;overflow-y:auto}
+  .preview{flex:1.3;min-width:380px;background:white;padding:0;border-radius:14px;overflow:hidden;border:1px solid #ddd}
+  .inner{padding:32px 34px}
   input,textarea,select{width:94%;padding:10px;margin:6px 0;border:1.5px solid #ddd;border-radius:8px}
+  textarea{min-height:70px}
   button{width:96%;padding:12px;background:#0a2a5e;color:white;border:none;border-radius:8px;cursor:pointer;font-weight:bold;margin-top:8px}
-  .colorBtn{width:48%;padding:11px;border:3px solid #ddd;border-radius:10px;cursor:pointer;font-weight:bold;margin:3px 0}
+  .colorBtn{width:48%;padding:10px;border:3px solid #ddd;border-radius:10px;cursor:pointer;font-weight:bold;margin:3px 0}
   .colorBtn.active{border-color:#f5b301}
-  .cv-top{display:flex;justify-content:space-between;gap:10px}
-  .cv-name{font-size:29px;font-weight:900;color:#0a2a5e;margin:0;line-height:1.1}
-  .cv-title{color:#e6a800;font-weight:bold;font-size:16px;margin:4px 0}
-  .photoBox{width:110px;height:130px;border:3px solid #0a2a5e;border-radius:10px;object-fit:cover;background:#eee;text-align:center;line-height:130px;font-size:12px;color:#888}
-  .cv-sec h3{color:#0a2a5e;border-left:6px solid #f5b301;padding-left:10px;margin:16px 0 8px;font-size:18px}
-  .tag{display:inline-block;background:#eef0ff;padding:6px 14px;border-radius:20px;margin:3px;font-size:13px;font-weight:bold}
-  .small{font-size:14px;line-height:1.6;color:#222}
-  @media print{body{background:white}.top,.form{display:none!important}.wrap{display:block}.preview{border:4px solid #000;max-width:100%}}
+  .cv-name{font-size:30px;font-weight:900;letter-spacing:0.5px;margin:0;color:#111;line-height:1.1;text-transform:uppercase}
+  .cv-title{font-size:16px;color:#555;font-weight:600;margin:4px 0 10px}
+  .cv-contact{font-size:13.5px;color:#333;line-height:1.6}
+  .cv-sec h3{font-size:14px;letter-spacing:2px;color:#111;border-bottom:2px solid #111;padding-bottom:6px;margin:22px 0 10px;text-transform:uppercase}
+  .cv-sec p,.cv-sec li{font-size:14px;line-height:1.7;color:#333}
+  .cv-sec ul{padding-left:18px;margin:6px 0}
+  .tag{display:inline-block;background:#f0f0f0;border:1px solid #ddd;padding:6px 12px;border-radius:20px;margin:3px;font-size:13px}
+  .jobTitle{font-weight:800;font-size:14.5px;margin:12px 0 2px}
+  .jobMeta{color:#555;font-size:13.5px;margin:0 0 4px}
+  .photoBox{width:100px;height:120px;border:2px solid #111;border-radius:6px;object-fit:cover;background:#eee;float:right}
+  @media print{body{background:white}.top,.form{display:none!important}.wrap{display:block}.preview{border:none;max-width:100%}}
 </style>
 </head>
 <body>
-<div class="top">💼 CV MAKER V6 | Clean & Official | 4 Colours | CV + Cover Letter</div>
+<div class="top">💼 CV MAKER V7.1 | Professional | No DOB • No Marital • No ID • TSC Only</div>
 <div class="wrap">
 <div class="form">
-  <h3>🎨 CHOOSE COLOUR</h3>
+  <h3>🎨 COLOUR</h3>
   <div style="display:flex;flex-wrap:wrap;gap:5px">
     <button class="colorBtn active" id="btnBlue" style="background:#0a2a5e;color:white" onclick="setColor('blue')">🔵 BLUE</button>
     <button class="colorBtn" id="btnBlack" style="background:#111;color:white" onclick="setColor('black')">⚫ BLACK</button>
@@ -37,108 +42,175 @@
 
   <h3>🖼️ Photo (Optional)</h3>
   <input type="file" accept="image/*" onchange="loadPhoto(event)">
-  <label><input type="checkbox" id="showPhoto" checked onchange="update()" style="width:auto"> Show Photo On CV</label>
+  <label><input type="checkbox" id="showPhoto" checked onchange="update()" style="width:auto"> Show Photo</label>
 
-  <h3>👤 Personal</h3>
-  <input id="fName" value="Josphat Matunda" oninput="update()">
-  <input id="fTitle" value="Senior school teacher - Maths / Comp" oninput="update()">
-  <input id="fPhone" value="0703851694" oninput="update()">
-  <input id="fEmail" value="josphatmiranga@gmail.com" oninput="update()">
-  <input id="fLocation" value="Machakos" oninput="update()">
-  <input id="fId" value="38612345" oninput="update()">
-  <input id="fDob" value="15 March 1999" oninput="update()">
+  <h3>👤 Personal - Clean Only</h3>
+  <input id="fName" value="Josphat Matunda" oninput="update()" placeholder="Full Name">
+  <input id="fTitle" value="Senior School Teacher — Mathematics / Computer Studies" oninput="update()" placeholder="Job Title">
+  <input id="fPhone" value="0703851694" oninput="update()" placeholder="Phone">
+  <input id="fEmail" value="josphatmiranga@gmail.com" oninput="update()" placeholder="Email">
+  <input id="fLocation" value="Machakos, Kenya" oninput="update()" placeholder="Location">
+  <input id="fTsc" value="TSC/1001" oninput="update()" placeholder="TSC No - Leave empty if NOT a teacher">
   <select id="fGender" onchange="update()"><option>Male</option><option>Female</option></select>
-  <select id="fMarital" onchange="update()"><option>Single</option><option>Married</option></select>
 
-  <h3>📝 Profile</h3><textarea id="fProfile" oninput="update()">Am a hard working teacher having qualified from Machakos University and i have an experience of 3 years</textarea>
-  <h3>🛠️ Skills</h3><textarea id="fSkills" oninput="update()">Volleyballer coach, website developer, classroom management, good communication</textarea>
-  <h3>🌍 Languages</h3><textarea id="fLang" oninput="update()">English - Fluent, Kiswahili - Fluent</textarea>
-  <h3>💼 Work Experience</h3><textarea id="fExp" oninput="update()">Teacher at kasolongo, 2024-2025
-Teacher at Nyabiosi, 2020-2021
-Teacher at MIT, 2022-2023</textarea>
-  <h3>🎓 Education</h3><textarea id="fEdu" oninput="update()">2016-KCPE Ritibo primary
-2019-KSCE - Nyabiosi secondary
-2024-Degree in BSc (Math/Comp) - Machakos University
-2025-PGDE - Machakos University</textarea>
-  <h3>🏅 Certifications</h3><textarea id="fCert" oninput="update()">2024 - BSc Mathematics / Computer Science
-2025 - PGDE</textarea>
-  <h3>⚽ Hobbies</h3><input id="fHobby" value="Volleyball, Reading, Farming" oninput="update()">
+  <h3>📝 PROFILE</h3>
+  <textarea id="fProfile" oninput="update()" style="min-height:110px">Dedicated and results-driven Senior School Teacher specializing in Mathematics and Computer Studies, with over 3 years of teaching experience. Holds a Bachelor of Science in Mathematics and Computer Science and a Postgraduate Diploma in Education (PGDE) from Machakos University.
 
-  <h3>👥 Referee 1</h3><input id="fRef1Name" value="Stephen" oninput="update()"><input id="fRef1Job" value="Teacher" oninput="update()"><input id="fRef1Phone" value="072390392" oninput="update()">
-  <h3>👥 Referee 2</h3><input id="fRef2Name" value="Principal - St Joseph's Kasolongo" oninput="update()"><input id="fRef2Job" value="Principal" oninput="update()"><input id="fRef2Phone" value="07XX XXX XXX" oninput="update()">
-  <h3>👥 Referee 3 (Optional)</h3><input id="fRef3Name" placeholder="Leave empty if only 2 referees" oninput="update()"><input id="fRef3Job" placeholder="Job" oninput="update()"><input id="fRef3Phone" placeholder="Phone" oninput="update()">
+Known for making Mathematics simple and enjoyable, improving learner performance, and using technology to support learning. Also a skilled website developer and volleyball coach, with strong discipline, teamwork, and leadership.
 
-  <h3>✉️ Cover Letter</h3><input id="fCompany" value="St Joseph's Kasolongo" oninput="update()"><input id="fJob" value="Senior School Teacher - Maths / Comp" oninput="update()"><input id="fDate" value="07 Dec 2026" oninput="update()">
+Committed to raising academic standards and contributing positively to the growth of the school and success of learners.</textarea>
 
-  <button onclick="window.print()" style="background:#f5b301;color:#0a2a5e">🖨️ Print / Save As PDF</button>
+  <h3>🏆 KEY ACHIEVEMENTS</h3>
+  <textarea id="fAch" oninput="update()" style="min-height:90px">Achieved a Mathematics mean score of 7.8 — one of the best in the school
+Improved learner confidence and performance in Mathematics through simplified teaching methods and regular revision
+Integrated Computer Studies and ICT tools to make lessons interactive and practical
+Coached volleyball teams, building discipline, teamwork, and school spirit</textarea>
+
+  <h3>🛠️ SKILLS</h3>
+  <textarea id="fSkills" oninput="update()">Mathematics & Computer Studies Teaching — Form 1 to Form 4, Lesson Planning & Scheme of Work Preparation, Classroom Management & Learner Discipline, KCSE Exam Preparation & Revision, ICT Integration in Teaching & Learning, Website Development, Volleyball Coaching, Good Communication & Teamwork</textarea>
+
+  <h3>💼 EXPERIENCE 1</h3>
+  <input id="fExp1Title" value="Teacher — Mathematics / Computer Studies" oninput="update()">
+  <input id="fExp1School" value="St. Joseph's Kasolongo" oninput="update()">
+  <input id="fExp1Years" value="2024 — 2025" oninput="update()">
+  <textarea id="fExp1Detail" oninput="update()">Taught Mathematics and Computer Studies, Form 1 to Form 4
+Achieved Mathematics mean score of 7.8 in KCSE preparation
+Prepared schemes of work, lesson plans, and exam revision materials
+Guided learners in exam technique and confidence building</textarea>
+
+  <h3>💼 EXPERIENCE 2</h3>
+  <input id="fExp2Title" value="Teacher — Mathematics / Computer Studies" oninput="update()">
+  <input id="fExp2School" value="MIT" oninput="update()">
+  <input id="fExp2Years" value="2022 — 2023" oninput="update()">
+  <textarea id="fExp2Detail" oninput="update()">Taught Mathematics and Computer Studies across senior school
+Used practical examples and technology to simplify difficult topics
+Supported learners with remedial lessons and individual guidance</textarea>
+
+  <h3>💼 EXPERIENCE 3</h3>
+  <input id="fExp3Title" value="Teacher — Mathematics / Computer Studies" oninput="update()">
+  <input id="fExp3School" value="Nyabiosi" oninput="update()">
+  <input id="fExp3Years" value="2020 — 2021" oninput="update()">
+  <textarea id="fExp3Detail" oninput="update()">Taught Mathematics and Computer Studies
+Coached volleyball and supported co-curricular activities
+Maintained good discipline and strong teacher-learner relationship</textarea>
+
+  <h3>🎓 EDUCATION</h3>
+  <textarea id="fEdu" oninput="update()">2025 — Postgraduate Diploma in Education (PGDE) | Machakos University
+2024 — Bachelor of Science in Mathematics and Computer Science | Machakos University
+2019 — Kenya Certificate of Secondary Education (KCSE) — C+ | Nyabiosi Secondary School
+2016 — Kenya Certificate of Primary Education (KCPE) | Ritibo Primary School</textarea>
+
+  <h3>🏅 CERTIFICATIONS</h3>
+  <textarea id="fCert" oninput="update()">2025 — PGDE, Machakos University
+2024 — BSc Mathematics / Computer Science, Machakos University</textarea>
+
+  <h3>🌍 LANGUAGES</h3>
+  <input id="fLang" value="English — Fluent, Kiswahili — Fluent" oninput="update()">
+
+  <h3>⚽ HOBBIES</h3>
+  <input id="fHobby" value="Volleyball, Reading, Farming, Technology" oninput="update()">
+
+  <h3>👥 REFEREE 1</h3>
+  <input id="fRef1Name" value="Principal" oninput="update()">
+  <input id="fRef1Job" value="St. Joseph's Kasolongo" oninput="update()">
+  <input id="fRef1Phone" value="Available on request" oninput="update()">
+  <h3>👥 REFEREE 2</h3>
+  <input id="fRef2Name" value="Mr. Stephen — Teacher" oninput="update()">
+  <input id="fRef2Job" value="Teacher" oninput="update()">
+  <input id="fRef2Phone" value="0723903920" oninput="update()">
+  <h3>👥 REFEREE 3 (Optional)</h3>
+  <input id="fRef3Name" placeholder="Leave empty if only 2" oninput="update()">
+  <input id="fRef3Job" placeholder="Job / School" oninput="update()">
+  <input id="fRef3Phone" placeholder="Phone" oninput="update()">
+
+  <h3>✉️ Cover Letter</h3>
+  <input id="fCompany" value="St. Joseph's Kasolongo" oninput="update()">
+  <input id="fJob" value="Senior School Teacher — Mathematics / Computer Studies" oninput="update()">
+  <input id="fDate" value="07 Dec 2026" oninput="update()">
+
+  <button onclick="window.print()" style="background:#f5b301;color:#111">🖨️ Print / Save As PDF</button>
   <button onclick="showLetter()" style="background:#25D366">✉️ Show / Hide Cover Letter</button>
+  <button onclick="downloadCV()" style="background:#111">⬇️ Download CV As Image</button>
   <button onclick="clearForm()" style="background:#666">🧹 Clear For New Client</button>
 </div>
 
-<div class="preview" id="previewBox"><div class="inner">
+<div class="preview" id="previewBox"><div class="inner" id="cvPrintArea">
   <div id="cvArea">
-    <div class="cv-top">
-      <div><h1 class="cv-name" id="cvName"></h1><p class="cv-title" id="cvTitle"></p><p class="small" id="cvContact"></p><p class="small" id="cvPersonal"></p></div>
-      <img id="cvPhoto" class="photoBox" src="" alt="PHOTO">
-    </div>
-    <hr id="lineTop" style="border:2px solid #0a2a5e">
-    <div class="cv-sec"><h3 class="head">👤 PROFILE</h3><p class="small" id="cvProfile"></p></div>
-    <div class="cv-sec"><h3 class="head">🛠️ SKILLS</h3><div id="cvSkills"></div></div>
-    <div class="cv-sec"><h3 class="head">🌍 LANGUAGES</h3><p class="small" id="cvLang"></p></div>
-    <div class="cv-sec"><h3 class="head">💼 WORK EXPERIENCE</h3><ul class="small" id="cvExp"></ul></div>
-    <div class="cv-sec"><h3 class="head">🎓 EDUCATION</h3><ul class="small" id="cvEdu"></ul></div>
-    <div class="cv-sec"><h3 class="head">🏅 CERTIFICATIONS</h3><ul class="small" id="cvCert"></ul></div>
-    <div class="cv-sec"><h3 class="head">⚽ HOBBIES & INTERESTS</h3><p class="small" id="cvHobby"></p></div>
-    <div class="cv-sec"><h3 class="head">👥 REFEREES</h3>
-      <p class="small"><b>1. <span id="cvRef1"></span></b><br><b>2. <span id="cvRef2"></span></b><br><b><span id="cvRef3"></span></b></p>
-    </div>
-    <div class="cv-sec"><h3 class="head">DECLARATION</h3><p class="small">I hereby declare that the information given above is true and correct to the best of my knowledge.</p><p class="small" style="display:flex;justify-content:space-between"><span>Signature: <b id="cvSign"></b></span><span>Date: <b id="cvDate"></b></span></p></div>
+    <img id="cvPhoto" class="photoBox" src="" alt="PHOTO">
+    <h1 class="cv-name" id="cvName"></h1>
+    <p class="cv-title" id="cvTitle"></p>
+    <p class="cv-contact" id="cvContact"></p>
+    <div class="cv-sec"><h3 class="head">Profile</h3><p id="cvProfile" style="white-space:pre-line"></p></div>
+    <div class="cv-sec"><h3 class="head">Key Achievements</h3><ul id="cvAch"></ul></div>
+    <div class="cv-sec"><h3 class="head">Skills</h3><div id="cvSkills"></div></div>
+    <div class="cv-sec"><h3 class="head">Work Experience</h3><div id="cvExp"></div></div>
+    <div class="cv-sec"><h3 class="head">Education</h3><div id="cvEdu"></div></div>
+    <div class="cv-sec"><h3 class="head">Certifications</h3><ul id="cvCert"></ul></div>
+    <div class="cv-sec"><h3 class="head">Languages</h3><p id="cvLang"></p></div>
+    <div class="cv-sec"><h3 class="head">Hobbies & Interests</h3><p id="cvHobby"></p></div>
+    <div class="cv-sec"><h3 class="head">Referees</h3><div id="cvRefs"></div></div>
+    <div class="cv-sec"><h3 class="head">Declaration</h3><p>I hereby declare that the information given above is true and correct to the best of my knowledge.</p><p style="display:flex;justify-content:space-between"><span>Signature: <b id="cvSign"></b></span><span>Date: <b id="cvDate"></b></span></p></div>
   </div>
-  <div id="letterArea" style="display:none"><p class="small"><b id="ltName"></b><br><span id="ltContact"></span><br><span id="ltDate2"></span></p><p class="small"><br>The Principal,<br><b id="ltCompany"></b><br>Dear Sir/Madam,</p><p class="small"><b>RE: APPLICATION FOR <span id="ltJob"></span></b></p><p class="small" id="ltBody" style="line-height:1.8"></p><p class="small">Yours faithfully,<br><br><b id="ltSign2"></b></p><p class="small">Encl: Curriculum Vitae</p></div>
+  <div id="letterArea" style="display:none"><p><b id="ltName"></b><br><span id="ltContact"></span><br><span id="ltDate2"></span></p><p><br>The Principal,<br><b id="ltCompany"></b><br>Dear Sir/Madam,</p><p><b>RE: APPLICATION FOR <span id="ltJob"></span></b></p><p id="ltBody" style="line-height:1.8"></p><p>Yours faithfully,<br><br><b id="ltSign2"></b></p><p>Encl: Curriculum Vitae</p></div>
 </div></div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 function setColor(c){
-  ['blue','black','green','red'].forEach(x=>document.getElementById('btn'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('active',x===c));
   let colors={blue:'#0a2a5e',black:'#111111',green:'#007a3d',red:'#8B0000'};
   let main=colors[c];
-  document.getElementById('previewBox').style.borderColor=main;
-  document.querySelectorAll('.cv-name').forEach(e=>e.style.color=main);
-  document.querySelectorAll('.head').forEach(e=>e.style.color=main);
-  document.getElementById('lineTop').style.borderColor=main;
+  ['blue','black','green','red'].forEach(x=>document.getElementById('btn'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('active',x===c));
+  document.querySelector('.cv-name').style.color=main;
+  document.querySelectorAll('.head').forEach(e=>{e.style.color=main;e.style.borderBottomColor=main;});
   document.getElementById('cvPhoto').style.borderColor=main;
 }
 function val(id){return document.getElementById(id).value}
 function loadPhoto(e){let r=new FileReader();r.onload=function(){document.getElementById('cvPhoto').src=r.result};r.readAsDataURL(e.target.files[0]);}
+function listHTML(txt){return txt.split('\n').filter(l=>l.trim()).map(l=>`<li>${l.trim()}</li>`).join('')}
 function update(){
-  document.getElementById('cvName').innerText=(val('fName')||"Name").toUpperCase();
+  document.getElementById('cvName').innerText=val('fName');
   document.getElementById('cvTitle').innerText=val('fTitle');
-  document.getElementById('cvContact').innerText="📞 "+val('fPhone')+" | ✉️ "+val('fEmail')+" | 📍 "+val('fLocation');
-  document.getElementById('cvPersonal').innerText="ID: "+val('fId')+" | DOB: "+val('fDob')+" | Gender: "+val('fGender')+" | Marital: "+val('fMarital');
+  let contact=`📞 ${val('fPhone')} | ✉️ ${val('fEmail')} | 📍 ${val('fLocation')}<br>`;
+  if(val('fTsc')) contact+=`TSC No: ${val('fTsc')}<br>`;
+  contact+=`Gender: ${val('fGender')}`;
+  document.getElementById('cvContact').innerHTML=contact;
   document.getElementById('cvProfile').innerText=val('fProfile');
+  document.getElementById('cvAch').innerHTML=listHTML(val('fAch'));
   document.getElementById('cvSkills').innerHTML=val('fSkills').split(',').map(s=>`<span class="tag">${s.trim()}</span>`).join('');
+  let expHTML='';
+  for(let i=1;i<=3;i++){
+    let t=val('fExp'+i+'Title'), s=val('fExp'+i+'School'), y=val('fExp'+i+'Years'), d=val('fExp'+i+'Detail');
+    if(t||s){expHTML+=`<div><p class="jobTitle">${t}</p><p class="jobMeta">${s} | ${y}</p><ul>${listHTML(d)}</ul></div>`;}
+  }
+  document.getElementById('cvExp').innerHTML=expHTML;
+  let eduHTML=val('fEdu').split('\n').filter(l=>l.trim()).map(l=>{
+    let parts=l.split('|'); let left=parts[0]||''; let school=parts[1]||'';
+    return `<div style="margin:8px 0"><b>${left.trim()}</b><br><span style="color:#555">${school.trim()}</span></div>`;
+  }).join('');
+  document.getElementById('cvEdu').innerHTML=eduHTML;
+  document.getElementById('cvCert').innerHTML=listHTML(val('fCert'));
   document.getElementById('cvLang').innerText=val('fLang');
-  document.getElementById('cvExp').innerHTML=val('fExp').split('\n').map(l=>`<li>${l}</li>`).join('');
-  document.getElementById('cvEdu').innerHTML=val('fEdu').split('\n').map(l=>`<li>${l}</li>`).join('');
-  document.getElementById('cvCert').innerHTML=val('fCert').split('\n').map(l=>`<li>${l}</li>`).join('');
   document.getElementById('cvHobby').innerText=val('fHobby');
-  document.getElementById('cvRef1').innerText=val('fRef1Name')+" - "+val('fRef1Job')+" - "+val('fRef1Phone');
-  document.getElementById('cvRef2').innerText=val('fRef2Name')+" - "+val('fRef2Job')+" - "+val('fRef2Phone');
-  document.getElementById('cvRef3').innerText=val('fRef3Name') ? "3. "+val('fRef3Name')+" - "+val('fRef3Job')+" - "+val('fRef3Phone') : "";
+  let refs='';
+  if(val('fRef1Name')) refs+=`<p><b>1. ${val('fRef1Name')}</b><br>${val('fRef1Job')}<br>📞 ${val('fRef1Phone')}</p>`;
+  if(val('fRef2Name')) refs+=`<p><b>2. ${val('fRef2Name')}</b><br>${val('fRef2Job')}<br>📞 ${val('fRef2Phone')}</p>`;
+  if(val('fRef3Name')) refs+=`<p><b>3. ${val('fRef3Name')}</b><br>${val('fRef3Job')}<br>📞 ${val('fRef3Phone')}</p>`;
+  document.getElementById('cvRefs').innerHTML=refs;
   document.getElementById('cvSign').innerText=val('fName');
   document.getElementById('cvDate').innerText=val('fDate');
   document.getElementById('cvPhoto').style.display=document.getElementById('showPhoto').checked?'block':'none';
   document.getElementById('ltName').innerText=val('fName');
-  document.getElementById('ltContact').innerText=val('fPhone')+" | "+val('fEmail');
+  document.getElementById('ltContact').innerText=val('fPhone')+' | '+val('fEmail');
   document.getElementById('ltDate2').innerText=val('fDate');
   document.getElementById('ltCompany').innerText=val('fCompany');
   document.getElementById('ltJob').innerText=val('fJob').toUpperCase();
   document.getElementById('ltSign2').innerText=val('fName');
-  document.getElementById('ltBody').innerText=`I am writing to apply for the position of ${val('fJob')} at ${val('fCompany')}. ${val('fProfile')}. My skills include ${val('fSkills')}. I have worked as ${val('fExp').split('\n')[0]}. I would be grateful for a chance to interview. Thank you.`;
+  document.getElementById('ltBody').innerText=`I am writing to apply for the position of ${val('fJob')} at ${val('fCompany')}. ${val('fProfile').split('\n')[0]} My key achievements include ${val('fAch').split('\n')[0]}. I would be grateful for a chance to interview. Thank you.`;
 }
 function showLetter(){let cv=document.getElementById('cvArea');let lt=document.getElementById('letterArea');if(lt.style.display==='none'){lt.style.display='block';cv.style.display='none';}else{lt.style.display='none';cv.style.display='block';}}
-function clearForm(){document.querySelectorAll('.form input, .form textarea').forEach(e=>{if(e.type!=='checkbox'&&e.type!=='file')e.value=''});update();alert("Cleared! Ready for new client.");}
+async function downloadCV(){let el=document.getElementById('cvPrintArea');let canvas=await html2canvas(el,{scale:2,useCORS:true});let a=document.createElement('a');a.download='CV-'+val('fName')+'.png';a.href=canvas.toDataURL('image/png');a.click();}
+function clearForm(){document.querySelectorAll('.form input:not([type=checkbox]):not([type=file]), .form textarea').forEach(e=>e.value='');update();}
 update(); setColor('blue');
 </script>
 </body>
